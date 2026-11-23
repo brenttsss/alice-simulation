@@ -18,22 +18,23 @@ int main(int argc, char* argv[]) {
 
     using namespace Pythia8;
 
-    if (argc != 5) {
+    if (argc != 6) {
         std::cerr << 
-        "Usage: " << 
-        argv[0] << 
-        " <pythia|lhe> <config.cmnd|input.lhe>" << 
-        " <output.hepmc> <nEvents>\n";
+        "Usage: " << argv[0] << 
+        " <pythia|lhe> <input>" << 
+        " <config.cmnd> <output.hepmc> <nEvents>\n";
         return 1;
     }
 
     const std::string mode = argv[1];
     const std::string input = argv[2];
-    const std::string output = argv[3];
+    const std::string config = argv[3];
+    const std::string output = argv[4];
 
     int nEvents = 0;
+
     try {
-        nEvents = std::stoi(argv[4]);
+        nEvents = std::stoi(argv[5]);
     } catch (const std::exception&) {
         std::cerr << "Invalid event count\n";
         return 1;
@@ -47,18 +48,30 @@ int main(int argc, char* argv[]) {
     Pythia pythia;
     std::shared_ptr<PowhegHooks> powhegHooks;
 
+    if (!pythia.readFile(config)) {
+        std::cerr << "Cannot read PYTHIA configuration\n";
+        return 1;
+    }
+
     if (mode == "pythia") {
         // Retain the origianl PYTHIA-only mode
-        if (!pythia.readFile(input)) {
-            std::cerr << "Cannot read PYTHIA configuration\n";
-            return 1;
-        }
     } else if (mode == "lhe") {
         // Hard process and W-boson muon decay have already been generated
         // in the standard POWHEG-BOX W process
 
-        pythia.readString("Beams:frameType = 4");
-        pythia.readString("Beams:LHEF = " + input);
+        // Use only externally generated POWHEG hard processes
+        pythia.readString("ProcessLevel:all = on");
+        pythia.readString("SoftQCD:all = off");
+        pythia.readString("HardQCD:all = off");
+        pythia.readString("WeakSingleBoson:ffbar2W = off");
+
+        if (!pythia.readString("Beams:frameType = 4") ||
+            !pythia.readString("Beams:LHEF = " + input)) {
+
+            std::cerr << "Failed to configure LHE input\n";
+            return 1;
+        }
+
         pythia.readString("PartonShowers:model = 1"); // Default PYTHIA shower
 
         // Matching settings for POWHEG-BOX W (Born: 2 leptons)
@@ -118,6 +131,7 @@ int main(int argc, char* argv[]) {
             }
             if (++failures >= maxFailures) {
                 std::cerr << "Too many PYTHIA event failures: STOPPING\n";
+                break;
             }
             continue;
         }
