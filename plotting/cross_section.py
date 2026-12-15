@@ -2,7 +2,7 @@ import pyhepmc
 import numpy as np
 import matplotlib.pyplot as plt
 
-filename = "/Users/brentonsuriah/alice-simulation/data/hepmc/wplus_muon.hepmc"
+filename = "/Users/brentonsuriah/Projects/alice-simulation/data/hepmc/wplus_muon.hepmc"
 
 # Cross section from POWHEG
 sigma_pb = 11748.5

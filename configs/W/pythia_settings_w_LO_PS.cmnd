@@ -1,0 +1,121 @@
+! PYTHIA settings for W-boson production for LO+PS
+! NOTE: All values are set to default unless otherwise changed.
+! NOTE: Some settings are found in generate_w_LO_PS.cc.
+
+! Beams settings
+
+Beams:idA = 2212
+Beams:idB = 2212
+Beams:frameType = 1
+
+! Init settings
+
+Init:showProcesses = on
+Init:showMultipartonInteractions = on
+Init:showChangedSettings = on
+Init:showAllSettings = off
+Init:showChangedParticleData = on
+Init:showChangedResonanceData = off
+Init:showAllParticleData = off
+Init:showOneParticleData = 0
+Init:plugins = {}
+
+! Next settings
+
+Next:numberCount = 1000
+Next:numberShowLHA = 1
+Next:numberShowInfo = 1
+Next:numberShowProcess = 1
+Next:numberShowEvent = 1
+Next:showScaleAndVertex = off
+Next:showMothersAndDaughters = off
+
+! Main settings
+
+Main:numberOfEvents = 1000
+Main:numberOfTriedEvents = 0
+Main:numberOfSelectedEvents = 0
+Main:numberOfAcceptedEvents = 0
+Main:timesAllowErrors = 10
+
+! ProcessLevel settings
+
+ProcessLevel:all = on
+ProcessLevel:resonanceDecays = on
+
+! PartonLevel settings
+
+PartonLevel:all = on
+PartonLevel:MPI = on
+PartonLevel:ISR = on
+PartonLevel:FSR = on
+PartonLevel:FSRinProcess = on
+PartonLevel:FSRinResonances = on
+PartonLevel:earlyResDec = on
+PartonLevel:Remnants = on
+
+! HadronLevel settings
+
+HadronLevel:all = on
+HadronLevel:Hadronize = on
+HadronLevel:Decay = on
+HadronLevel:Rescatter = off
+HadronLevel:QED = off
+HadronLevel:BoseEinstein = off
+HadronLevel:DeuteronProduction = off
+
+! TimeShower settings
+
+TimeShower:pTmaxMatch = 1
+TimeShower:pTdampMatch = 0
+TimeShower:QEDshowerByL = on
+
+! SpaceShower settings
+
+SpaceShower:pTmaxMatch = 0 
+SpaceShower:pTdampMatch = 3
+
+! PartonShower settings
+
+PartonShowers:model = 1
+
+! SoftQCD settings
+
+SoftQCD:all = off
+
+! HardQCD settings
+
+HardQCD:all = off
+
+! Check settings
+
+Check:abortIfVeto = off
+Check:particleData = off
+Check:levelParticleData = 1
+Check:event = on
+Check:history = on
+Check:beams = on
+Check:nErrList = 0
+Check:epTolErr = 1e-4
+Check:epTolWarn = 1e-6
+Check:mTolErr = 1e-3
+Check:mTolWarn = 1e-4
+
+! Electroweak settings
+
+WeakSingleBoson:all = off
+WeakSingleBoson:ffbar2gmZ = off
+WeakSingleBoson:ffbar2W = off
+
+! Configure HepMC3
+
+! The `::add` suffix adds this as a `UserHooks` plugin
+Init:plugins += {libpythia8hepmc3.so::HepMC3Hooks::add}
+
+! Additional optional HepMC3 configuration
+
+HepMC:fileName = events.hepmc    ! HepMC output file name.
+HepMC:printInconsistency = true  ! Warn if there are inconsistencies.
+HepMC:freePartonWarnings = true  ! Warn if there are final partons.
+HepMC:storePDF = true            ! Flag to store the PDF information.
+HepMC:storeProcess = true        ! Flag to store the process information.

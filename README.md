@@ -68,6 +68,9 @@ There are seven folders each with distinct purposes:
 - `powheg-run/`
   Clean workspace for POWHEG job execution
 
+## Building the PYTHIA file
+To build the file that performs the PYTHIA matching to POWHEG-BOX events, initiate the following:
+
 ## PYTHIA + HEPMC3
 To run a W-boson muon decay, run:
 ```bash
