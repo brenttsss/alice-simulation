@@ -1,54 +1,58 @@
-# PYTHIA + POWHEG + HEPMC3
+# ALICE Simulation
 
-## Installation
+## Table of Contents
+* [External Installations](#external-installations)
+* [Directory Setup](#directory-set-up)
 
-### PYTHIA
-To install PYTHIA8, use:
+## External Installations
+
+### PYTHIA (without Homebrew)
+Download the compressed PYTHIA folder from the official [PYTHIA website](https://pythia.org/).
+Unzip and expand it with:
 ```bash
-brew install pythia
+tar xvfz pythia8318.tgz
 ```
+Go into the decompressed PYTHIA folder:
+```bash
+cd pythia8318
+```
+To build PYTHIA with the HepMC3 plugins, it first needs to be configured using:
+```bash
+./configure --with-hepmc3
+```
+Then simply build PYTHIA using the regular `make` command.
 
 ### POWHEG
-To install POWHEG-BOX which contains the processes necessary for the W-boson, use:
+To download POWHEGBOX-V2, use the following command:
 ```bash
-git clone git@gitlab.com:POWHEG-BOX/V1/POWHEG-BOX.git
+git clone git@gitlab.com:POWHEG-BOX/V2/POWHEG-BOX-V2.git
 ```
-The individual W-boson process can be downloaded using:
+User processes should be downloaded independently using:
 ```bash
-git submodule update --remote --init W
+git submodule update --remote --init "process-of-interest"
 ```
-To build the process, first enter the process directory and make a `obj/` file:
-```bash
-cd W
-mkdir -p obj
-```
-Run a clean build to ensure all paths resolve properly:
+Other user processes can be found on the [POWHEG GitLab website](https://gitlab.com/POWHEG-BOX). Enter the directory of the downloaded process and then:
 ```bash
 make clean
-make
-```
-Run a build using the following command:
-```bash
-make FFLAGS="-O@ -fno-automatic -fallow-argument-mismatch -std=legacy"
+make pwhg_main > powheg.log 2>&1
 ```
 Verify the executable exists using:
 ```bash
 ls -l pwhg_main
 ```
-It is possible to test the executable using the input card `posher.input` found in the folder:
+Check if `pwhg_main` is dynamically linked against LHAPDF:
 ```bash
-./pwhg_main
+otool -L pwhg_main
+```
+Check if LHAPDF is installed correctly:
+```bash
+lhapdf list --installed
 ```
 
-### HEPMC3
+### HEPMC3 (with Homebrew)
 To install HepMC3, use:
 ```bash
 brew install hepmc3
-```
-To build HepMC3, use:
-```bash
-make ../HepMC3/ -D CMAKE_INSTALL_PREFIX=/$HOME/alice-simulation/external/hepmc3-install
-make -j4 install
 ```
 
 ## Directory set-up
@@ -67,44 +71,3 @@ There are seven folders each with distinct purposes:
   Compiled executables
 - `powheg-run/`
   Clean workspace for POWHEG job execution
-
-## Building the PYTHIA file
-To build the file that performs the PYTHIA matching to POWHEG-BOX events, initiate the following:
-
-## PYTHIA + HEPMC3
-To run a W-boson muon decay, run:
-```bash
-./build/generate_w \
-Pythia \
-config/w_muon.cmnd \
-data/hepmc/w_muon_pythia.hepmc \
-N
-```
-where `N` is the number of events.
-This produces an event file that can be tested with ALICE O2 independently of POWHEG.
-
-## PYTHIA + POWHEG + HEPMC3
-### Setting up POWHEG for PYTHIA
-Copy `W/pwhg_main` and `W/testrun-wp-lhc/powheg.input` into `powheg-run`.
-Copy `W/cteq6m` into 'powheg-run`.
-Run the executable using:
-```bash
-./pwhg_main
-```
-### Using POWHEG and PYTHIA
-Copy `pwgevents.lhe` into `data/lhe`.
-Enter into the `alice-simulation` directory again:
-```bash
-cd ~/alice-simulation
-```
-The `generate_w.cc` application can read an LHE file using:
-```bash
-./build/generate_w \
-lhe \
-data/lhe/<name-of-lhe-file>.lhe \
-data/hepmc/<name-of-hepmc-file>.hepmc
-N
-```
-where `N` is the number of events.
-
-## Conversion to HEPMC3
