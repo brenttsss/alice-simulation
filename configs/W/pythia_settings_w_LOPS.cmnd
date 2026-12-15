@@ -105,17 +105,17 @@ Check:mTolWarn = 1e-4
 
 WeakSingleBoson:all = off
 WeakSingleBoson:ffbar2gmZ = off
-WeakSingleBoson:ffbar2W = off
+WeakSingleBoson:ffbar2W = on
 
 ! Configure HepMC3
 
 ! The `::add` suffix adds this as a `UserHooks` plugin
-Init:plugins += {libpythia8hepmc3.so::HepMC3Hooks::add}
+! Init:plugins += {libpythia8hepmc3.so::HepMC3Hooks::add}
 
 ! Additional optional HepMC3 configuration
 
-HepMC:fileName = events.hepmc    ! HepMC output file name.
-HepMC:printInconsistency = true  ! Warn if there are inconsistencies.
-HepMC:freePartonWarnings = true  ! Warn if there are final partons.
-HepMC:storePDF = true            ! Flag to store the PDF information.
-HepMC:storeProcess = true        ! Flag to store the process information.
+! HepMC:fileName = events.hepmc    ! HepMC output file name.
+! HepMC:printInconsistency = true  ! Warn if there are inconsistencies.
+! HepMC:freePartonWarnings = true  ! Warn if there are final partons.
+! HepMC:storePDF = true            ! Flag to store the PDF information.
+! HepMC:storeProcess = true        ! Flag to store the process information.
