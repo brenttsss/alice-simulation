@@ -40,7 +40,8 @@ int main(int argc, char* argv[]) {
 
     // Force W boson decay into muon and muon neutrino
     pythia.readString("24:onMode = off");
-    pythia.readString("24:onIfAny = 13");
+    // pythia.readString("24:onIfAny = 13");
+    pythia.readString("24:onPosIfMatch = -13 14");
 
     // Set the tune of PYTHIA
     pythia.readString("Tune:pp = 14");

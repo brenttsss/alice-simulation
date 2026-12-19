@@ -3,17 +3,17 @@
 set -euo pipefail
 
 # Project directories
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PYTHIA="$ROOT/external/pythia8318"
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PYTHIA="$PROJECT_ROOT/external/pythia8318"
 
 # Runtime environment
 export PYTHIA8DATA="$PYTHIA/share/Pythia8/xmldoc"
 export DYLD_LIBRARY_PATH="$PYTHIA/lib:${DYLD_LIBRARY_PATH:-}"
 
 # Simulation files
-CONFIG="$ROOT/configs/W/pythia_settings_w_LOPS.cmnd"
-OUTPUT="$ROOT/data/test.hepmc"
-LOG="$ROOT/test.log"
+CONFIG="$PROJECT_ROOT/configs/W/pythia_settings_w_LOPS_debugging.cmnd"
+OUTPUT="$PROJECT_ROOT/data/test.hepmc"
+LOG="$PROJECT_ROOT/test_wplus_LOPS_no_earlyResDec.log"
 
 # Run simulation
-"$ROOT/build/W/LOPS/Wplus" "$CONFIG" "$OUTPUT" > "$LOG" 2>&1
+"$PROJECT_ROOT/build/W/LOPS/Wplus" "$CONFIG" "$OUTPUT" 2>&1 | tee "$LOG"

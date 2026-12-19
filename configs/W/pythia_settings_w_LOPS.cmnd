@@ -7,6 +7,7 @@
 Beams:idA = 2212
 Beams:idB = 2212
 Beams:frameType = 1
+Beams:eCM = 13600.
 
 ! Init settings
 
@@ -32,7 +33,7 @@ Next:showMothersAndDaughters = off
 
 ! Main settings
 
-Main:numberOfEvents = 1000
+Main:numberOfEvents = 100000
 Main:numberOfTriedEvents = 0
 Main:numberOfSelectedEvents = 0
 Main:numberOfAcceptedEvents = 0
@@ -110,12 +111,12 @@ WeakSingleBoson:ffbar2W = on
 ! Configure HepMC3
 
 ! The `::add` suffix adds this as a `UserHooks` plugin
-! Init:plugins += {libpythia8hepmc3.so::HepMC3Hooks::add}
+Init:plugins += {libpythia8hepmc3.so::HepMC3Hooks::add}
 
 ! Additional optional HepMC3 configuration
 
-! HepMC:fileName = events.hepmc    ! HepMC output file name.
-! HepMC:printInconsistency = true  ! Warn if there are inconsistencies.
-! HepMC:freePartonWarnings = true  ! Warn if there are final partons.
-! HepMC:storePDF = true            ! Flag to store the PDF information.
-! HepMC:storeProcess = true        ! Flag to store the process information.
+HepMC:fileName = events_wplus_10e4_LOPS.hepmc    ! HepMC output file name.
+HepMC:printInconsistency = true             ! Warn if there are inconsistencies.
+HepMC:freePartonWarnings = true             ! Warn if there are final partons.
+HepMC:storePDF = true                       ! Flag to store the PDF information.
+HepMC:storeProcess = true                   ! Flag to store the process information.
