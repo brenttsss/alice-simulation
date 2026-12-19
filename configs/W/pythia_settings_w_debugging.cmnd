@@ -68,7 +68,7 @@ PartonLevel:ISR = on
 PartonLevel:FSR = on
 PartonLevel:FSRinProcess = on
 PartonLevel:FSRinResonances = on
-PartonLevel:earlyResDec = on
+PartonLevel:earlyResDec = off
 PartonLevel:Remnants = on
 
 ! HadronLevel settings
